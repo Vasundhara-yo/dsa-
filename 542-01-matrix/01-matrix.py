@@ -3,30 +3,27 @@ from typing import List
 
 class Solution:
     def updateMatrix(self, mat: list[list[int]]) -> list[list[int]]:
-        rows, cols = len(mat), len(mat[0])
-        visited = [[0]*cols for _ in range(rows)]
-        distance = [[0]*cols for _ in range(rows)]
+        rows = len(mat)
+        cols = len(mat[0])
         queue = deque()
-
-        # 1. Enqueue all zeros as BFS sources
+        visited = [[0 for _ in range(cols)] for _ in range(rows)]
+        distance = [[0 for _ in range(cols)] for _ in range(rows)]
         for r in range(rows):
             for c in range(cols):
                 if mat[r][c] == 0:
                     queue.append((r, c, 0))
                     visited[r][c] = 1
-
-        # 2. BFS from all zeros simultaneously
-        while queue:
+        while len(queue) != 0:
             i, j, d = queue.popleft()
             distance[i][j] = d
-            # Visit four directions
-            for di, dj in [(-1,0),(1,0),(0,-1),(0,1)]:
-                ni, nj = i + di, j + dj
-                # Skip out of bounds or already visited
-                if (0 <= ni < rows and 0 <= nj < cols 
-                        and visited[ni][nj] == 0):
-                    visited[ni][nj] = 1
-                    queue.append((ni, nj, d+1))
-
+            for x, y in [(-1,0), (1,0), (0,-1), (0,1)]:
+                new_i = i + x
+                new_j = j + y
+                if new_i < 0 or new_i >= rows or new_j < 0 or new_j >= cols:
+                    continue
+                if visited[new_i][new_j] == 1:
+                    continue
+                queue.append((new_i, new_j, d + 1))
+                visited[new_i][new_j] = 1
         return distance
         
