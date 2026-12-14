@@ -1,26 +1,22 @@
 class Solution:
-    # Helper DFS to try coloring one component
     def dfs(self, current_node, visited, graph, color):
-        visited[current_node] = color          # paint current node
-        for adjNode in graph[current_node]:    # go through all neighbors
-            if visited[adjNode] != -1:         # neighbor already colored
-                if visited[adjNode] == color:  # same color → clash!
+        visited[current_node] = color          
+        for adjNode in graph[current_node]:
+            if visited[adjNode] != -1:         
+                if visited[adjNode] == color: 
                     return False
             else:
-                # color neighbor with opposite color (1 - color)
                 ans = self.dfs(adjNode, visited, graph, 1 - color)
-                if ans == False:               # clash found deeper
+                if ans == False:               
                     return False
-        return True                            # this branch is fine
-
+        return True                           
     def isBipartite(self, graph: List[List[int]]) -> bool:
         total_nodes = len(graph)
-        visited = [-1] * total_nodes           # -1 means "no color yet"
+        visited = [-1] * total_nodes           
         for index in range(0, total_nodes):
-            if visited[index] == -1:           # unvisited component
-                ans = self.dfs(index, visited, graph, 0)  # start with color 0
-                if ans == False:               # clash in this component
+            if visited[index] == -1:           
+                ans = self.dfs(index, visited, graph, 0)  
+                if ans == False:              
                     return False
-        return True                            # all components are okay
-
+        return True                           
         
