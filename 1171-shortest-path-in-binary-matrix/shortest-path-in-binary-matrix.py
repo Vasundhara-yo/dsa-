@@ -26,5 +26,4 @@ class Solution:
 
                     visited.add((nr, nc))
                     queue.append((nr, nc, dist + 1))
-
         return -1
